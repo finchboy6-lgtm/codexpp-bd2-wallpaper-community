@@ -1,0 +1,17 @@
+{
+  "name": "bd2-wallpaper-community",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@esotericsoftware/spine-pixi-v7": "4.2.120",
+    "@pixi/unsafe-eval": "^7.4.3",
+    "lucide": "1.91.0",
+    "pixi.js": "7.4.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

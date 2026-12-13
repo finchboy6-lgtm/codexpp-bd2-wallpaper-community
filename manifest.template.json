@@ -1,0 +1,100 @@
+{
+  "id": "bd2-wallpaper-community",
+  "name": "BD2 互动壁纸 · 社区版",
+  "version": "1.0.0",
+  "preview": "assets/cover.webp",
+  "screenshots": ["assets/panel.png","assets/library.png","assets/settings.png"],
+  "description": "给 Codex 聊天界面换上分层壁纸。切换聊天播放动作，思考时播放技能，还能保存人物、文字、背景和玻璃模糊预设。需自行安装运行库并配置素材来源，不附带游戏模型。",
+  "engines": {
+    "codexpp": 1
+  },
+  "renderer": [
+    "player.bundle.js"
+  ],
+  "permissions": {
+    "routes": []
+  },
+  "tools": [
+    {
+      "name": "import_wallpaper_layer",
+      "description": "将本地 PNG/JPG/WebP 图片导入社区版图库并应用。title 为透明文字图片，background 为无文字背景。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "type": "string",
+            "enum": [
+              "title",
+              "background"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "生成图片的本地绝对路径"
+          }
+        },
+        "required": [
+          "layer",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "script": "tools/import-layer.mjs",
+      "timeout": 30
+    }
+  ],
+  "config": {
+    "viewerUrl": {
+      "type": "string",
+      "title": "BD2 Viewer 站点地址（可选）",
+      "description": "留空不联网。仅支持 https://bd2l2dviewer.jelosus1.dev/ ，请在确认有权使用后填写。该来源可能包含成人内容。",
+      "default": ""
+    },
+    "characterVersion": {
+      "type": "select",
+      "title": "人物版本",
+      "default": "r18",
+      "options": [
+        {
+          "value": "r18",
+          "label": "R18"
+        }
+      ]
+    },
+    "titleText": {
+      "type": "string",
+      "title": "背景文字",
+      "default": "BROWN DUST 2"
+    },
+    "backgroundStart": {
+      "type": "string",
+      "title": "背景起始颜色",
+      "default": "#61dbe9"
+    },
+    "backgroundEnd": {
+      "type": "string",
+      "title": "背景结束颜色",
+      "default": "#1041da"
+    },
+    "dim": {
+      "type": "number",
+      "title": "背景遮罩（%）",
+      "default": 20,
+      "min": 0,
+      "max": 85
+    },
+    "fps": {
+      "type": "number",
+      "title": "动画帧率",
+      "default": 60,
+      "min": 60,
+      "max": 60
+    }
+  },
+  "backend": {
+    "script": "backend.mjs",
+    "provides": [
+      "bd2.community.wallpaper"
+    ]
+  }
+}
